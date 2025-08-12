@@ -1,0 +1,82 @@
+﻿@page
+@model HotelOne18599611.Pages.Rooms.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+@* Generating the web form containing a search box. *@
+<form class="form-inline" method="get">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="numBeds" class="control-label">Number of Beds :&nbsp; &nbsp;</label>
+        <select asp-for="numBeds" class="form-control" asp-items="ViewBag.BedCount"></select>
+    </div>
+
+    <div>
+        &nbsp; &nbsp;  @* Introducing two spaces *@
+    </div>
+    <div class="form-group">
+        <label asp-for="checkinDate" class="control-label">Check-In-Date :&nbsp; &nbsp;</label>
+        <input asp-for="checkinDate" class="form-control" />
+        <span asp-validation-for="checkinDate" class="text-danger"></span>
+    </div>
+    <div>
+        &nbsp; &nbsp;  @* Introducing two spaces *@
+    </div>
+    <div class="form-group">
+        <label asp-for="checkoutDate" class="control-label">Check-Out-Date :&nbsp; &nbsp;</label>
+        <input asp-for="checkoutDate" class="form-control" />
+        <span asp-validation-for="checkoutDate" class="text-danger"></span>
+    </div>
+    <div>
+        &nbsp; &nbsp;  @* Introducing two spaces *@
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Search" class="btn btn-primary" />
+    </div>
+</form>
+
+<br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Room[0].Level)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Room[0].BedCount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Room[0].Price)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Room) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Level)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BedCount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

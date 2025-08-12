@@ -1,0 +1,40 @@
+﻿@page
+@model HotelOne18599611.Pages.Customers.CalcPostCodeStatsModel
+@{
+    ViewData["Title"] = "CalcPostCodeStats";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h2>Customer Statistics based on Postcode</h2>
+<br />
+
+<div>
+    @* .table is a Bootstrap class giving table styles *@
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.PostCodeStats[0].postCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.PostCodeStats[0].numofCustomer)
+            </th>
+        </tr>
+
+        @foreach (var item in Model.PostCodeStats)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.postCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.numofCustomer)
+            </td>
+        </tr>
+        }
+    </table>
+</div>
+
+
+
+
+

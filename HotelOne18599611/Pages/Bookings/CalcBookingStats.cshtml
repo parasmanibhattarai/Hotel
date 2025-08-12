@@ -1,0 +1,38 @@
+﻿@page
+@model HotelOne18599611.Pages.Bookings.CalcBookingStatsModel
+@{
+    ViewData["Title"] = "CalcBookingStats";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+
+<h2>Booking Statistics based on number of bookings</h2>
+<br />
+
+<div>
+    @* .table is a Bootstrap class giving table styles *@
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.BookingStats[0].Roomid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.BookingStats[0].numBookings)
+            </th>
+        </tr>
+
+        @foreach (var item in Model.BookingStats)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Roomid)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.numBookings)
+            </td>
+        </tr>
+        }
+    </table>
+</div>
+
+
